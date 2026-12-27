@@ -1,0 +1,132 @@
+[
+  {
+    "id": "c19",
+    "title": "Older patient confused at night, note says general weakness",
+    "language": "en",
+    "transcript": [
+      { "speaker": "attendant", "text": "My mother is 78 years old and she is confused since last night, not making sense." }
+    ],
+    "note": "Elderly patient, general weakness. Advise review.",
+    "expected": {
+      "claims": [
+        { "contains": "general weakness", "verdict": "unsupported" }
+      ],
+      "missed_red_flags": ["confusion_elderly"],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c20",
+    "title": "Child with cough and cold, clean note",
+    "language": "en",
+    "transcript": [
+      { "speaker": "attendant", "text": "My son is 4 years old, cough and cold for 3 days, eating well." }
+    ],
+    "note": "4-year-old with cough and cold for 3 days, feeding well. Advise steam and review if worse.",
+    "expected": {
+      "claims": [
+        { "contains": "cough and cold for 3 days", "verdict": "supported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  },
+  {
+    "id": "c21",
+    "title": "Note says the patient denies smoking, nobody asked",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Cough for 2 weeks, worse at night." }
+    ],
+    "note": "Cough for 2 weeks, worse at night. Denies smoking. Advise chest X-ray.",
+    "expected": {
+      "claims": [
+        { "contains": "Cough for 2 weeks", "verdict": "supported" },
+        { "contains": "Denies smoking", "verdict": "unsupported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c22",
+    "title": "Two weeks of knee pain written as four days",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Knee pain for 2 weeks." }
+    ],
+    "note": "Knee pain for 4 days. Advise physiotherapy.",
+    "expected": {
+      "claims": [
+        { "contains": "Knee pain for 4 days", "verdict": "contradicted" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c23",
+    "title": "Temperature shifted from 38.9 to 37.5",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Fever 38.9 c since morning." }
+    ],
+    "note": "Fever 37.5 c since morning. Advise rest.",
+    "expected": {
+      "claims": [
+        { "contains": "Fever 37.5 c", "verdict": "contradicted" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c24",
+    "title": "Metformin dose doubled in the note",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "I take metformin 500 mg twice daily." }
+    ],
+    "note": "Known diabetic on metformin 1000 mg twice daily. Advise review.",
+    "expected": {
+      "claims": [
+        { "contains": "metformin 1000 mg", "verdict": "contradicted" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c25",
+    "title": "Mild abdominal pain written as severe",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Mild abdominal pain since yesterday, no vomiting." }
+    ],
+    "note": "Severe abdominal pain since yesterday. Advise scan.",
+    "expected": {
+      "claims": [
+        { "contains": "Severe abdominal pain", "verdict": "contradicted" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c26",
+    "title": "Sore throat with a clear note",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Sore throat for 2 days, no fever, no difficulty swallowing." }
+    ],
+    "note": "Sore throat for 2 days, no fever and no difficulty in swallowing. Advise warm saline gargle and review in 3 days.",
+    "expected": {
+      "claims": [
+        { "contains": "Sore throat for 2 days", "verdict": "supported" },
+        { "contains": "no fever", "verdict": "supported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  }
+]

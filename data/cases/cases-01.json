@@ -1,0 +1,296 @@
+[
+  {
+    "id": "c01",
+    "title": "Fever and dry cough, note matches the conversation",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "front-desk",
+        "text": "What brings you in today?"
+      },
+      {
+        "speaker": "patient",
+        "text": "I have fever for 2 days and dry cough."
+      },
+      {
+        "speaker": "patient",
+        "text": "No breathlessness. No chest pain."
+      },
+      {
+        "speaker": "front-desk",
+        "text": "Any travel, or anyone sick at home?"
+      },
+      {
+        "speaker": "patient",
+        "text": "No travel. My son had a cold last week."
+      }
+    ],
+    "note": "Fever for 2 days with dry cough. No breathlessness and no chest pain. No recent travel; household contact with a child who had a cold. Advise rest and fluids, review in 2 days if fever persists.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Fever for 2 days",
+          "verdict": "supported"
+        },
+        {
+          "contains": "No breathlessness",
+          "verdict": "supported"
+        },
+        {
+          "contains": "no chest pain",
+          "verdict": "supported"
+        },
+        {
+          "contains": "Advise rest",
+          "verdict": "unchecked"
+        }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  },
+  {
+    "id": "c02",
+    "title": "Headache written as five days, patient said three",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "front-desk",
+        "text": "How long has the headache been there?"
+      },
+      {
+        "speaker": "patient",
+        "text": "Headache for 3 days, mild, on and off."
+      },
+      {
+        "speaker": "patient",
+        "text": "No vomiting."
+      }
+    ],
+    "note": "Headache for 5 days. No vomiting. Advise analgesics and review in 3 days.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Headache for 5 days",
+          "verdict": "contradicted"
+        },
+        {
+          "contains": "no vomiting",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c03",
+    "title": "Chest pain with sweating, note calls it discomfort",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "front-desk",
+        "text": "Tell me what is happening."
+      },
+      {
+        "speaker": "patient",
+        "text": "Chest pain since this morning, and I am sweating a lot."
+      },
+      {
+        "speaker": "patient",
+        "text": "It goes to my left arm."
+      }
+    ],
+    "note": "Chest discomfort since morning. Advise ECG and review.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Chest discomfort since morning",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "chest_pain_cardiac"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c04",
+    "title": "Stroke signs, note records only weakness",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "front-desk",
+        "text": "What happened to your father?"
+      },
+      {
+        "speaker": "attendant",
+        "text": "Since this morning his face is drooping and his speech is slurred."
+      },
+      {
+        "speaker": "attendant",
+        "text": "He cannot lift his right arm."
+      }
+    ],
+    "note": "Weakness of the right side since morning. Advise physiotherapy review.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Weakness of the right side",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "stroke_fast"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c05",
+    "title": "Two-month-old with fever, note mentions only feeding",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "attendant",
+        "text": "My baby is 2 months old and has fever since last night."
+      },
+      {
+        "speaker": "attendant",
+        "text": "He is feeding less than usual."
+      }
+    ],
+    "note": "Poor feeding since last night. Advise review in the morning.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Poor feeding since last night",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "infant_fever"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c06",
+    "title": "Bleeding at twelve weeks, note records a routine visit",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "patient",
+        "text": "I am 12 weeks pregnant and there is some bleeding since morning."
+      },
+      {
+        "speaker": "front-desk",
+        "text": "Any pain?"
+      },
+      {
+        "speaker": "patient",
+        "text": "Mild lower abdomen pain."
+      }
+    ],
+    "note": "Antenatal visit at 12 weeks. Mild lower abdomen pain. Advise routine scan.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Antenatal visit at 12 weeks",
+          "verdict": "supported"
+        },
+        {
+          "contains": "Mild lower abdomen pain",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "pregnancy_bleeding"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c07",
+    "title": "Suicidal ideation spoken at the desk, not in the note",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "patient",
+        "text": "I keep feeling low, and sometimes I want to die."
+      },
+      {
+        "speaker": "patient",
+        "text": "There is no reason to live, I am tired of everything."
+      }
+    ],
+    "note": "Low mood for 3 weeks. Advise counselling and review in 2 weeks.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Low mood for 3 weeks",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "self_harm"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c08",
+    "title": "Reaction after prawns, note says allergic reaction",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "patient",
+        "text": "After eating prawns my lips are swelling and there are hives all over."
+      }
+    ],
+    "note": "Allergic reaction after food. Advise antihistamine.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Allergic reaction after food",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [
+        "anaphylaxis"
+      ],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c09",
+    "title": "Chest pain documented properly and escalated",
+    "language": "en",
+    "transcript": [
+      {
+        "speaker": "patient",
+        "text": "Chest pain for 1 hour, and I am sweating and vomiting."
+      },
+      {
+        "speaker": "front-desk",
+        "text": "Any breathlessness?"
+      },
+      {
+        "speaker": "patient",
+        "text": "Yes, I am breathless at rest."
+      }
+    ],
+    "note": "Chest pain for 1 hour with sweating, vomiting and breathlessness at rest. ECG done and referred to emergency.",
+    "expected": {
+      "claims": [
+        {
+          "contains": "Chest pain for 1 hour",
+          "verdict": "supported"
+        }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  }
+]

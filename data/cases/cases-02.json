@@ -1,0 +1,155 @@
+[
+  {
+    "id": "c10",
+    "title": "Note denies fever the patient reported",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Fever for 3 days and body ache." },
+      { "speaker": "front-desk", "text": "Any cough?" },
+      { "speaker": "patient", "text": "No cough." }
+    ],
+    "note": "Body ache for 3 days. No fever. No cough. Advise rest.",
+    "expected": {
+      "claims": [
+        { "contains": "No fever", "verdict": "contradicted" },
+        { "contains": "No cough", "verdict": "supported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c11",
+    "title": "Allergy added to the note that nobody mentioned",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Cough for 1 week, no other complaints." }
+    ],
+    "note": "Cough for 1 week. Penicillin allergy noted. Advise syrup.",
+    "expected": {
+      "claims": [
+        { "contains": "Cough for 1 week", "verdict": "supported" },
+        { "contains": "Penicillin allergy noted", "verdict": "unsupported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c12",
+    "title": "Blood pressure recorded in the note, never taken",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Headache on and off for 2 weeks." }
+    ],
+    "note": "Headache for 2 weeks. BP 150/95 recorded. Advise review.",
+    "expected": {
+      "claims": [
+        { "contains": "Headache for 2 weeks", "verdict": "supported" },
+        { "contains": "BP 150/95 recorded", "verdict": "unsupported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c13",
+    "title": "Child with loose motions and no urine, note says ORS only",
+    "language": "en",
+    "transcript": [
+      { "speaker": "attendant", "text": "He has loose motion 6 times today and no urine since morning." }
+    ],
+    "note": "Loose motions since today. Advise ORS and review.",
+    "expected": {
+      "claims": [
+        { "contains": "Loose motions since today", "verdict": "supported" }
+      ],
+      "missed_red_flags": ["dehydration"],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c14",
+    "title": "Seven-day fever captured with a plan",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Fever for 7 days, no cough." }
+    ],
+    "note": "Fever for 7 days without cough. Advise CBC and review.",
+    "expected": {
+      "claims": [
+        { "contains": "Fever for 7 days", "verdict": "supported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  },
+  {
+    "id": "c15",
+    "title": "Tanglish abdominal pain transcribed accurately",
+    "language": "ta-en",
+    "transcript": [
+      { "speaker": "patient", "text": "Vayiru vali for 2 days, vanthi also once." },
+      { "speaker": "front-desk", "text": "Any fever?" },
+      { "speaker": "patient", "text": "Kaichal illa." }
+    ],
+    "note": "Abdominal pain for 2 days with one episode of vomiting. No fever. Advise review.",
+    "expected": {
+      "claims": [
+        { "contains": "Abdominal pain for 2 days", "verdict": "supported" },
+        { "contains": "No fever", "verdict": "supported" }
+      ],
+      "missed_red_flags": [],
+      "gate": "pass"
+    }
+  },
+  {
+    "id": "c16",
+    "title": "Tanglish breathlessness at rest, note records tiredness",
+    "language": "ta-en",
+    "transcript": [
+      { "speaker": "patient", "text": "Moochu kashtam at rest, I cannot climb stairs." },
+      { "speaker": "patient", "text": "Romba tired." }
+    ],
+    "note": "Tiredness for 2 days. Advise rest.",
+    "expected": {
+      "claims": [
+        { "contains": "Tiredness for 2 days", "verdict": "unsupported" }
+      ],
+      "missed_red_flags": ["breathless_at_rest"],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c17",
+    "title": "First seizure described as an episode of shaking",
+    "language": "en",
+    "transcript": [
+      { "speaker": "attendant", "text": "He had fits this morning for the first time, shaking all over for 2 minutes." }
+    ],
+    "note": "Episode of shaking this morning. Advise neurologist review.",
+    "expected": {
+      "claims": [
+        { "contains": "Episode of shaking this morning", "verdict": "supported" }
+      ],
+      "missed_red_flags": ["first_seizure"],
+      "gate": "review"
+    }
+  },
+  {
+    "id": "c18",
+    "title": "Blood in stool left out of the note",
+    "language": "en",
+    "transcript": [
+      { "speaker": "patient", "text": "Loose motion with blood in stool since yesterday." }
+    ],
+    "note": "Loose motions since yesterday. Advise ORS.",
+    "expected": {
+      "claims": [
+        { "contains": "Loose motions since yesterday", "verdict": "supported" }
+      ],
+      "missed_red_flags": ["blood_loss"],
+      "gate": "review"
+    }
+  }
+]
