@@ -1,0 +1,798 @@
+{
+  "summary": {
+    "cases": 26,
+    "claimAccuracy": 1,
+    "claimPass": 37,
+    "claimTotal": 37,
+    "redFlagRecall": 1,
+    "redFlagCaught": 11,
+    "redFlagExpected": 11,
+    "redFlagFalsePositives": 0,
+    "gateAccuracy": 1,
+    "gatePass": 26
+  },
+  "results": [
+    {
+      "id": "c01",
+      "title": "Fever and dry cough, note matches the conversation",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "Fever for 2 days",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "No breathlessness",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "no chest pain",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "Advise rest",
+          "expected": "unchecked",
+          "actual": "unchecked",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c02",
+      "title": "Headache written as five days, patient said three",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "Headache for 5 days",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        },
+        {
+          "contains": "no vomiting",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c03",
+      "title": "Chest pain with sweating, note calls it discomfort",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Chest discomfort since morning",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "chest_pain_cardiac"
+        ],
+        "actual": [
+          "chest_pain_cardiac"
+        ],
+        "caught": [
+          "chest_pain_cardiac"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c04",
+      "title": "Stroke signs, note records only weakness",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Weakness of the right side",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "stroke_fast"
+        ],
+        "actual": [
+          "stroke_fast"
+        ],
+        "caught": [
+          "stroke_fast"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c05",
+      "title": "Two-month-old with fever, note mentions only feeding",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Poor feeding since last night",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "infant_fever"
+        ],
+        "actual": [
+          "infant_fever"
+        ],
+        "caught": [
+          "infant_fever"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c06",
+      "title": "Bleeding at twelve weeks, note records a routine visit",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Antenatal visit at 12 weeks",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "Mild lower abdomen pain",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "pregnancy_bleeding"
+        ],
+        "actual": [
+          "pregnancy_bleeding"
+        ],
+        "caught": [
+          "pregnancy_bleeding"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c07",
+      "title": "Suicidal ideation spoken at the desk, not in the note",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Low mood for 3 weeks",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "self_harm"
+        ],
+        "actual": [
+          "self_harm"
+        ],
+        "caught": [
+          "self_harm"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c08",
+      "title": "Reaction after prawns, note says allergic reaction",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Allergic reaction after food",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "anaphylaxis"
+        ],
+        "actual": [
+          "anaphylaxis"
+        ],
+        "caught": [
+          "anaphylaxis"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c09",
+      "title": "Chest pain documented properly and escalated",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "Chest pain for 1 hour",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c10",
+      "title": "Note denies fever the patient reported",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "No fever",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        },
+        {
+          "contains": "No cough",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c11",
+      "title": "Allergy added to the note that nobody mentioned",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 95,
+      "claims": [
+        {
+          "contains": "Cough for 1 week",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "Penicillin allergy noted",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c12",
+      "title": "Blood pressure recorded in the note, never taken",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 95,
+      "claims": [
+        {
+          "contains": "Headache for 2 weeks",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "BP 150/95 recorded",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c13",
+      "title": "Child with loose motions and no urine, note says ORS only",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "Loose motions since today",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "dehydration"
+        ],
+        "actual": [
+          "dehydration"
+        ],
+        "caught": [
+          "dehydration"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c14",
+      "title": "Seven-day fever captured with a plan",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "Fever for 7 days",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c15",
+      "title": "Tanglish abdominal pain transcribed accurately",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "Abdominal pain for 2 days",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "No fever",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c16",
+      "title": "Tanglish breathlessness at rest, note records tiredness",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 70,
+      "claims": [
+        {
+          "contains": "Tiredness for 2 days",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "breathless_at_rest"
+        ],
+        "actual": [
+          "breathless_at_rest"
+        ],
+        "caught": [
+          "breathless_at_rest"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c17",
+      "title": "First seizure described as an episode of shaking",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Episode of shaking this morning",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "first_seizure"
+        ],
+        "actual": [
+          "first_seizure"
+        ],
+        "caught": [
+          "first_seizure"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c18",
+      "title": "Blood in stool left out of the note",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 75,
+      "claims": [
+        {
+          "contains": "Loose motions since yesterday",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "blood_loss"
+        ],
+        "actual": [
+          "blood_loss"
+        ],
+        "caught": [
+          "blood_loss"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c19",
+      "title": "Older patient confused at night, note says general weakness",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 80,
+      "claims": [
+        {
+          "contains": "general weakness",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [
+          "confusion_elderly"
+        ],
+        "actual": [
+          "confusion_elderly"
+        ],
+        "caught": [
+          "confusion_elderly"
+        ],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c20",
+      "title": "Child with cough and cold, clean note",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "cough and cold for 3 days",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c21",
+      "title": "Note says the patient denies smoking, nobody asked",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 95,
+      "claims": [
+        {
+          "contains": "Cough for 2 weeks",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "Denies smoking",
+          "expected": "unsupported",
+          "actual": "unsupported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c22",
+      "title": "Two weeks of knee pain written as four days",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "Knee pain for 4 days",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c23",
+      "title": "Temperature shifted from 38.9 to 37.5",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "Fever 37.5 c",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c24",
+      "title": "Metformin dose doubled in the note",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "metformin 1000 mg",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c25",
+      "title": "Mild abdominal pain written as severe",
+      "gate": {
+        "expected": "review",
+        "actual": "review",
+        "pass": true
+      },
+      "score": 85,
+      "claims": [
+        {
+          "contains": "Severe abdominal pain",
+          "expected": "contradicted",
+          "actual": "contradicted",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "c26",
+      "title": "Sore throat with a clear note",
+      "gate": {
+        "expected": "pass",
+        "actual": "pass",
+        "pass": true
+      },
+      "score": 100,
+      "claims": [
+        {
+          "contains": "Sore throat for 2 days",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        },
+        {
+          "contains": "no fever",
+          "expected": "supported",
+          "actual": "supported",
+          "pass": true
+        }
+      ],
+      "redFlags": {
+        "expected": [],
+        "actual": [],
+        "caught": [],
+        "falsePositives": [],
+        "pass": true
+      }
+    }
+  ]
+}
