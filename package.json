@@ -1,0 +1,17 @@
+{
+  "name": "intake-note-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks an AI-written clinical intake note against the conversation it came from: supported, unsupported and contradicted claims, missed danger signs, and a review gate.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "eval": "node scripts/eval.mjs",
+    "eval:write": "node scripts/eval.mjs --write",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
