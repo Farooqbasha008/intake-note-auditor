@@ -11,7 +11,7 @@ Two things to know before you start:
 
 1. Push the repository to `github.com/Farooqbasha008/intake-note-auditor` (the local copy is ready, one command once you say go).
 2. Open ChatGPT, go to **Codex**, and connect GitHub if it is not already connected.
-3. Create a new Codex environment for this repository. It needs Node 22 or newer so `node --test tests/` and `node scripts/eval.mjs` can run inside the task; if the environment cannot install Node, tell Codex to make the change and run both commands yourself afterwards.
+3. Create a new Codex environment for this repository. It needs Node 22 or newer so `node --test tests/*.test.mjs` and `node scripts/eval.mjs` can run inside the task; if the environment cannot install Node, tell Codex to make the change and run both commands yourself afterwards.
 4. Keep `docs/evidence/EVIDENCE-PACK.md` open in another tab. You add one row per task.
 
 **Model and effort control:** under the message box in a Codex task, the model control shows the current model and a reasoning slider (for example `6.2 Sol Medium`). Open **Advanced** to choose a specific model and effort. The six tasks below name what to select; the slider is the thing to set before you send the prompt.
@@ -36,7 +36,7 @@ Select: **GPT-6.2 Sol**, reasoning **Medium**.
 
 Paste:
 
-> Implement turn-aware evidence. Today a claim cites a single transcript line (see bestEvidence in src/audit.mjs). Change it so a claim cites the exchange: the cited line plus the turn before it when that turn is the question that produced the answer. Keep the module boundaries in AGENTS.md, keep everything deterministic, add unit tests in tests/, and do not change any expected verdict in data/cases/. Run node --test tests/ and node scripts/eval.mjs and paste both results into the pull request description.
+> Implement turn-aware evidence. Today a claim cites a single transcript line (see bestEvidence in src/audit.mjs). Change it so a claim cites the exchange: the cited line plus the turn before it when that turn is the question that produced the answer. Keep the module boundaries in AGENTS.md, keep everything deterministic, add unit tests in tests/, and do not change any expected verdict in data/cases/. Run node --test tests/*.test.mjs and node scripts/eval.mjs and paste both results into the pull request description.
 
 Save: task link, model, effort, the diff summary, the two command results.
 
@@ -66,7 +66,7 @@ Select: **GPT-6.2 Sol**, reasoning **Medium**.
 
 Paste:
 
-> Fix the highest-risk finding from the Codex review in docs/REVIEW.md, adding a failing case first. Then add a GitHub Action in .github/workflows/eval-comment.yml that runs node scripts/eval.mjs on every pull request and posts the metrics table as a comment, pinned action versions, no dependency added to the app itself. Run node --test tests/, node scripts/eval.mjs and node scripts/check-no-network.mjs before you finish and paste the results.
+> Fix the highest-risk finding from the Codex review in docs/REVIEW.md, adding a failing case first. Then add a GitHub Action in .github/workflows/eval-comment.yml that runs node scripts/eval.mjs on every pull request and posts the metrics table as a comment, pinned action versions, no dependency added to the app itself. Run node --test tests/*.test.mjs, node scripts/eval.mjs and node scripts/check-no-network.mjs before you finish and paste the results.
 
 Save: task link, model, effort, what was fixed, whether the workflow ran.
 

@@ -18,7 +18,7 @@ A static web app plus a small, dependency-free JavaScript engine that audits an 
 ## Commands
 
 ```bash
-node --test tests/          # unit tests, must pass
+node --test tests/*.test.mjs          # unit tests, must pass
 node scripts/eval.mjs       # eval gate, must pass
 node scripts/eval.mjs --write   # refresh reports/eval.md after a deliberate change
 ```

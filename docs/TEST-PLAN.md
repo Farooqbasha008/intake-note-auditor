@@ -2,7 +2,7 @@
 
 ## Two layers, different jobs
 
-**Unit tests** (`node --test tests/`) pin behaviour of one function or one decision. Fast, exact, no fixtures.
+**Unit tests** (`node --test tests/*.test.mjs`) pin behaviour of one function or one decision. Fast, exact, no fixtures.
 
 **Eval** (`node scripts/eval.mjs`) measures the whole pipeline against 26 labelled cases and fails the build on four thresholds.
 

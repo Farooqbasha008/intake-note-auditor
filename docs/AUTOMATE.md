@@ -6,7 +6,7 @@ What runs without a human, and what deliberately does not.
 
 On every push and pull request to `main`:
 
-1. **Unit tests** — `node --test tests/`. Fifteen tests, no dependencies.
+1. **Unit tests** — `node --test tests/*.test.mjs`. Fifteen tests, no dependencies.
 2. **Eval gate** — `node scripts/eval.mjs`. Fails the job when red-flag recall drops below 100%, any false positive appears, gate accuracy falls under 95%, or claim accuracy under 90%.
 3. **Static check** — the app must not gain a dependency: the job fails if `package.json` declares any `dependencies` or `devDependencies`, and if any file under `src/` or `assets/` references `fetch(` or `http`.
 

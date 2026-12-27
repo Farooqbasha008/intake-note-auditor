@@ -33,7 +33,7 @@ Separately, the transcript is scanned against 14 danger-sign rules. Anything fou
 ## Run it
 
 ```bash
-node --test tests/        # 15 unit tests, no dependencies
+node --test tests/*.test.mjs        # 15 unit tests, no dependencies
 node scripts/eval.mjs     # 26 labelled cases, prints metrics, fails under threshold
 npm run serve             # static server on :8080 for the UI
 ```
