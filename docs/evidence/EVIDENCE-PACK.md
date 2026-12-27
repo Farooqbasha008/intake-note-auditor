@@ -17,23 +17,20 @@ This pack records what actually happened during the build, stage by stage. Where
 
 **Why the model and reasoning-effort columns are empty:** this build was not run through Codex. The challenge asks for the Codex model and reasoning effort used at each stage; there were none, so the columns stay empty. Filling them in from memory, or by inference from what a typical Codex session would use, would make this pack a fiction, and the whole project is about not doing that.
 
-## Codex replay (owner to complete)
+## Codex sessions (owner to complete)
 
-If the build is replayed or extended through Codex, record one row per session here. The repository is arranged so each stage can be re-driven from its document.
+Run in Codex inside ChatGPT against this repository; the six tasks, with the model and reasoning effort to select for each, are in `docs/evidence/CODEX-REPLAY.md`. Record one row per task here from what the task actually shows.
 
-| Session | Stage | Command / prompt used | Model | Reasoning effort | What changed |
-| --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — |
+| Task | Stage | Codex task link | Model | Reasoning effort | What changed | Merged commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Understand and Plan | — | — | — | — | — |
+| 2 | Build | — | — | — | — | — |
+| 3 | Test | — | — | — | — | — |
+| 4 | Review | — | — | — | — | — |
+| 5 | Debug and Automate | — | — | — | — | — |
+| 6 | Ship and Document | — | — | — | — | — |
 
-Suggested replay, one session per row, in this order:
-
-1. **Understand + Plan** — open the repo, run `/init` if `AGENTS.md` needs regenerating, ask Codex to read `docs/BRIEF.md` and critique the scope. Record the model and effort shown by `/status`.
-2. **Build** — ask for one module at a time (`src/normalize.mjs` first), with the unit tests written before the implementation.
-3. **Test** — ask Codex to run `node --test tests/` and `node scripts/eval.mjs`, and to fix failures without editing expected verdicts. This is the session where reasoning effort matters most; the eval is where the subtle bugs are.
-4. **Review** — ask for a review of `src/audit.mjs` against `docs/TEST-PLAN.md` and record the issues it finds, including the ones it misses.
-5. **Automate** — ask for the CI workflow to be checked against the three commands it runs.
-
-Record `/status` output (model and reasoning effort) in each row at the time of the session; do not reconstruct it afterwards.
+Fill the model and reasoning-effort columns from the task itself when it runs. Do not reconstruct them afterwards, and do not fill a row for a task that was not run.
 
 ## Provenance
 
@@ -41,3 +38,4 @@ Record `/status` output (model and reasoning effort) in each row at the time of 
 - Live: https://farooqbasha008.github.io/intake-note-auditor/
 - Eval report at release: `reports/eval.md`
 - Commit history: one commit per row of `docs/BUILD-LOG.md`, in the same order.
+- Codex task records: `docs/evidence/CODEX-REPLAY.md` (the tasks) and the table above (what happened).
