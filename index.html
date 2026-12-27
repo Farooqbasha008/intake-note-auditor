@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intake Note Auditor</title>
+    <meta
+      name="description"
+      content="Checks an AI-written clinical intake note against the conversation it came from: which claims are supported, which were invented, and which danger signs the note left out."
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129658;</text></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">◍</span>
+          <div>
+            <h1>Intake Note Auditor</h1>
+            <p class="tagline">Does the note say what the conversation said?</p>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Demo, not clinical software. Rules are readable and editable in
+          <code>src/lexicon.mjs</code>.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Input</h2>
+
+        <label class="field-label" for="case-select">Load a case</label>
+        <select id="case-select">
+          <option value="">Choose a labelled case…</option>
+        </select>
+
+        <label class="field-label" for="transcript">
+          Transcript
+          <span class="hint">one turn per line, <code>speaker: text</code></span>
+        </label>
+        <textarea id="transcript" rows="10" spellcheck="false"></textarea>
+
+        <label class="field-label" for="note">
+          AI-written note
+          <span class="hint">the text you want checked</span>
+        </label>
+        <textarea id="note" rows="6" spellcheck="false"></textarea>
+
+        <div class="actions">
+          <button id="run" class="primary" type="button">Audit the note</button>
+          <button id="clear" type="button" class="ghost">Clear</button>
+        </div>
+        <p id="input-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading" aria-live="polite">
+        <h2 id="result-heading">Audit</h2>
+        <div id="result">
+          <p class="placeholder">
+            Load a case or paste a transcript and a note, then press
+            <strong>Audit the note</strong>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <p>
+        Built as an entry to the GeeksforGeeks × OpenAI Build with Codex challenge.
+        Every verdict points at the line it came from; nothing here is a diagnosis.
+      </p>
+      <p id="case-meta" class="case-meta"></p>
+    </footer>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>
